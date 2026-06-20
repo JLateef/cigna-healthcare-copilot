@@ -5,7 +5,7 @@ interface Props {
 }
 
 const lines = [
-  { text: 'Salvo Health', delay: 400, type: 'brand' },
+  { text: 'Cigna Healthcare', delay: 400, type: 'brand' },
   { text: 'Care Team Co-Pilot', delay: 1100, type: 'headline' },
   {
     text: 'Triage patient messages, generate grounded draft replies,\nand move through your inbox with confidence.',
@@ -26,10 +26,10 @@ export default function LoadingPage({ onOpen }: Props) {
           className="animate-fade-in flex items-center gap-2.5 mb-8"
           style={{ animationDelay: `${lines[0].delay}ms` }}
         >
-          <div className="w-9 h-9 bg-teal-600 rounded-xl flex items-center justify-center shadow-sm">
+          <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center shadow-sm">
             <Activity size={18} className="text-white" strokeWidth={2.5} />
           </div>
-          <span className="text-stone-900 font-semibold text-xl tracking-tight">Salvo Health</span>
+          <span className="text-stone-900 font-semibold text-xl tracking-tight">Cigna Healthcare</span>
         </div>
 
         {/* Headline */}
@@ -79,7 +79,7 @@ export default function LoadingPage({ onOpen }: Props) {
         >
           <button
             onClick={onOpen}
-            className="px-8 py-3.5 bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white font-medium text-base rounded-xl shadow-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2"
+            className="px-8 py-3.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-medium text-base rounded-xl shadow-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
           >
             Open Inbox
           </button>

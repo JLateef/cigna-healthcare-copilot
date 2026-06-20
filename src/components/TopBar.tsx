@@ -54,10 +54,10 @@ export default function TopBar({ messages, minutesSaved, filter, onFilterChange,
         onClick={onHome}
         className="flex items-center gap-2 hover:opacity-75 transition-opacity focus:outline-none"
       >
-        <div className="w-7 h-7 bg-teal-600 rounded-lg flex items-center justify-center">
+        <div className="w-7 h-7 bg-blue-600 rounded-lg flex items-center justify-center">
           <Activity size={14} className="text-white" strokeWidth={2.5} />
         </div>
-        <span className="text-stone-900 font-semibold text-[15px] tracking-tight">Salvo Health</span>
+        <span className="text-stone-900 font-semibold text-[15px] tracking-tight">Cigna Healthcare</span>
         <span className="text-stone-300 text-sm font-light">/</span>
         <span className="text-stone-400 text-sm">Care Team Co-Pilot</span>
       </button>
@@ -94,8 +94,8 @@ export default function TopBar({ messages, minutesSaved, filter, onFilterChange,
 
       {/* Minutes saved */}
       <div className="group relative flex items-center gap-1.5 cursor-default">
-        <Zap size={13} className="text-teal-500" />
-        <span className="text-sm font-medium text-teal-700">
+        <Zap size={13} className="text-blue-500" />
+        <span className="text-sm font-medium text-blue-700">
           ~{Math.round(minutesSaved)} min saved today
         </span>
 

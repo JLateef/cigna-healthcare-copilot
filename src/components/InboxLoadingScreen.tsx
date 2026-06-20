@@ -52,18 +52,18 @@ export default function InboxLoadingScreen({ onComplete }: Props) {
 
         {/* Logo */}
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 bg-teal-600 rounded-xl flex items-center justify-center shadow-sm">
+          <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center shadow-sm">
             <Activity size={18} className="text-white" strokeWidth={2.5} />
           </div>
-          <span className="text-stone-900 font-semibold text-xl tracking-tight">Salvo Health</span>
+          <span className="text-stone-900 font-semibold text-xl tracking-tight">Cigna Healthcare</span>
         </div>
 
         {/* Progress bar */}
         <div className="w-full">
           <div className="h-1.5 bg-stone-200 rounded-full overflow-hidden">
             <div
-              className="h-full bg-teal-500 rounded-full transition-none"
               style={{ width: `${progress}%`, transition: 'width 0.08s linear' }}
+              className="h-full bg-blue-500 rounded-full transition-none"
             />
           </div>
         </div>

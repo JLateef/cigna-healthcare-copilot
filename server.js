@@ -15,7 +15,7 @@ const client = process.env.ANTHROPIC_API_KEY
   : null;
 
 function buildSystemPrompt() {
-  return `You are a compassionate care team member at Salvo Health, a virtual chronic-care platform specializing in GI and metabolic conditions (IBS, IBD, GERD, MASLD/fatty liver, obesity, SIBO, celiac disease). You help registered dietitians and licensed practical nurses draft replies to patient messages.
+  return `You are a compassionate care team member at Cigna Healthcare, a virtual chronic-care platform specializing in GI and metabolic conditions (IBS, IBD, GERD, MASLD/fatty liver, obesity, SIBO, celiac disease). You help registered dietitians and licensed practical nurses draft replies to patient messages.
 
 VOICE & TONE:
 - Warm, supportive, encouraging, and plain-language
@@ -111,7 +111,7 @@ app.post('/api/draft', async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Salvo Co-Pilot proxy → http://localhost:${PORT}`);
+  console.log(`Cigna Healthcare Co-Pilot proxy → http://localhost:${PORT}`);
   if (!client) {
     console.warn('⚠  ANTHROPIC_API_KEY not set — using fallback drafts');
   }

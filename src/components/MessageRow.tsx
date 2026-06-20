@@ -94,8 +94,8 @@ function CategoryBadge({ category }: { category: MessageCategory }) {
 
   const styles: Partial<Record<MessageCategory, string>> = {
     'Symptom flare': 'bg-orange-50 text-orange-700 border-orange-200',
-    'Diet/nutrition question': 'bg-teal-50 text-teal-700 border-teal-200',
-    'Medication/supplement question': 'bg-blue-50 text-blue-700 border-blue-200',
+    'Diet/nutrition question': 'bg-blue-50 text-blue-700 border-blue-200',
+    'Medication/supplement question': 'bg-green-50 text-green-700 border-green-200',
     'Logistics/scheduling': 'bg-stone-100 text-stone-500 border-stone-200',
     'Encouragement/check-in': 'bg-purple-50 text-purple-700 border-purple-200',
   };

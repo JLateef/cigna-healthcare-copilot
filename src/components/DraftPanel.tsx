@@ -69,7 +69,7 @@ export default function DraftPanel({ patient, message, onSend }: Props) {
               className={[
                 'px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors focus:outline-none',
                 tone === t
-                  ? 'bg-teal-600 text-white shadow-sm'
+                  ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-stone-500 hover:text-stone-700',
               ].join(' ')}
             >
@@ -90,7 +90,7 @@ export default function DraftPanel({ patient, message, onSend }: Props) {
             </p>
             <button
               onClick={handleGenerate}
-              className="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2"
+              className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
             >
               Generate Draft
             </button>
