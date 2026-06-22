@@ -1,4 +1,5 @@
 import type { IncomingMessage, Urgency } from '../types';
+import type { SortMode } from '../App';
 import { patientMap } from '../data/mockData';
 import MessageRow from './MessageRow';
 
@@ -10,6 +11,8 @@ interface Props {
   onSelect: (id: string) => void;
   filter: Filter;
   onFilterChange: (f: Filter) => void;
+  sortMode: SortMode;
+  onSortModeChange: (s: SortMode) => void;
   totalCount: number;
 }
 
@@ -40,6 +43,8 @@ export default function InboxList({
   onSelect,
   filter,
   onFilterChange,
+  sortMode,
+  onSortModeChange,
   totalCount,
 }: Props) {
   return (
@@ -69,6 +74,22 @@ export default function InboxList({
               {f === 'All' ? 'Show all' : f}
             </button>
           ))}
+        </div>
+
+        {/* Sort bar */}
+        <div className="flex items-center gap-1.5 mt-2">
+          <span className="text-[11px] text-stone-400">Sort:</span>
+          <button
+            onClick={() => onSortModeChange(sortMode === 'Most recent' ? 'Triage' : 'Most recent')}
+            className={[
+              'px-3 py-1 rounded-full text-[11.5px] font-medium border transition-all duration-100 focus:outline-none',
+              sortMode === 'Most recent'
+                ? 'bg-blue-600 text-white border-blue-600'
+                : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-50',
+            ].join(' ')}
+          >
+            Most recent
+          </button>
         </div>
       </div>
 

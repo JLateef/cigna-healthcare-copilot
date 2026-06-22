@@ -20,15 +20,19 @@ export async function generateDraft(
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch {
-    return { draft: buildClientFallback(patient, message), fallback: true };
+    return { draft: buildClientFallback(patient, message, tone), fallback: true };
   }
 }
 
-function buildClientFallback(patient: Patient, message: IncomingMessage): string {
+function buildClientFallback(
+  patient: Patient,
+  message: IncomingMessage,
+  tone: DraftTone
+): string {
   const firstName = patient.name.split(' ')[0];
   const { category } = message;
 
-  const fallbacks: Record<string, string> = {
+  const reassuring: Record<string, string> = {
     'Red flag — escalate': `Hi ${firstName}, thank you for reaching out right away — please don't wait on this. What you're describing needs urgent medical attention. Please contact your physician immediately, go to your nearest urgent care or emergency room, or call 911 if symptoms feel severe. We will follow up with you closely once you've been seen and are safe.`,
     'Symptom flare': `Hi ${firstName}, I'm so sorry to hear you're going through a rough patch — flares are incredibly frustrating, especially when you've been doing the work. I'd love to figure out what might be triggering this with you. Can you walk me through what you've eaten in the past 24–48 hours and whether anything in your routine or stress levels has shifted? That context will help me give you the most targeted guidance.`,
     'Diet/nutrition question': `Hi ${firstName}, great question — and I love that you're thinking this through! Your care plan gives us a solid foundation to work from here. Let me put together some specific guidance and follow up with you shortly. In the meantime, keep logging in your daily Gut Check — the more data we have, the better we can tailor your next steps.`,
@@ -37,8 +41,21 @@ function buildClientFallback(patient: Patient, message: IncomingMessage): string
     'Encouragement/check-in': `Hi ${firstName}, thank you so much for sharing this with us — it truly means a lot, and we're so glad you did. Your feelings are completely valid and we're here for every part of this journey, including the harder days. You've made real, meaningful progress, and that doesn't disappear on a tough day. What would feel most supportive right now?`,
   };
 
+  const direct: Record<string, string> = {
+    'Red flag — escalate': `Hi ${firstName}, this needs urgent medical attention — please don't wait. Contact your physician immediately, go to the nearest urgent care or ER, or call 911 if symptoms feel severe. Let us know once you've been seen so we can follow up.`,
+    'Symptom flare': `Hi ${firstName}, thanks for flagging this flare. To help pinpoint the trigger, send me what you've eaten in the past 24–48 hours and note any changes in stress or routine. I'll review against your care plan and Gut Check data and follow up with next steps.`,
+    'Diet/nutrition question': `Hi ${firstName}, good question. I'm pulling together specific guidance based on your care plan and will follow up shortly. Keep logging your daily Gut Check in the meantime — that data will sharpen the recommendation.`,
+    'Medication/supplement question': `Hi ${firstName}, good call checking first. I need to coordinate with your care team to rule out interactions before advising — flagging this for clinical review now and will get back to you with guidance.`,
+    'Logistics/scheduling': `Hi ${firstName}, noted — I'm passing this to care coordination and they'll follow up shortly with options. Let me know if anything else comes up.`,
+    'Encouragement/check-in': `Hi ${firstName}, thanks for the update. Your progress is real and a tough day doesn't change that. What's one thing that would help most right now?`,
+  };
+
+  const fallbacks = tone === 'Direct' ? direct : reassuring;
+
   return (
     fallbacks[category] ||
-    `Hi ${firstName}, thanks so much for your message. I'll review this carefully and get back to you with a thoughtful response shortly. Please don't hesitate to reach out if anything feels urgent in the meantime.`
+    (tone === 'Direct'
+      ? `Hi ${firstName}, got your message — I'll review and follow up with a response shortly. Reach out sooner if anything feels urgent.`
+      : `Hi ${firstName}, thanks so much for your message. I'll review this carefully and get back to you with a thoughtful response shortly. Please don't hesitate to reach out if anything feels urgent in the meantime.`)
   );
 }

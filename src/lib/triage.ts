@@ -139,6 +139,10 @@ export function sortMessages<T extends { urgency: Urgency; timestamp: Date }>(
   });
 }
 
+export function sortMessagesByRecency<T extends { timestamp: Date }>(messages: T[]): T[] {
+  return [...messages].sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime());
+}
+
 export function formatTimeAgo(date: Date): string {
   const diffMs = Date.now() - date.getTime();
   const diffMins = Math.floor(diffMs / 60000);

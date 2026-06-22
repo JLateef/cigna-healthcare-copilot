@@ -62,11 +62,11 @@ ${toneInstruction}
 Draft a reply for the care team clinician to review. Ground it specifically in this patient's care plan and recent Gut Check data.`;
 }
 
-function buildFallbackDraft(patient, message) {
+function buildFallbackDraft(patient, message, tone = 'Reassuring') {
   const firstName = patient.name.split(' ')[0];
   const { category } = message;
 
-  const fallbacks = {
+  const reassuring = {
     'Red flag — escalate': `Hi ${firstName}, thank you for reaching out right away — please don't wait on this. What you're describing needs urgent medical attention. Please contact your physician immediately, go to your nearest urgent care or emergency room, or call 911 if symptoms feel severe. We will follow up with you closely once you've been seen and are safe.`,
 
     'Symptom flare': `Hi ${firstName}, I'm really sorry to hear you're going through a rough patch — flares are so frustrating, especially when you've been working so hard. Looking at your recent check-ins and where you are in your care plan, I want to help us get to the bottom of this together. Can you walk me through what you've eaten in the past 24–48 hours and whether anything in your stress levels or routine has changed? That context will help me give you the most targeted guidance.`,
@@ -80,9 +80,27 @@ function buildFallbackDraft(patient, message) {
     'Encouragement/check-in': `Hi ${firstName}, thank you so much for sharing this with us — it really means a lot, and we're so glad you did. Your feelings are completely valid, and we're here for every part of this journey, including the hard days. You've made real, measurable progress, and that doesn't disappear on a tough day. What would feel most supportive to you right now?`,
   };
 
+  const direct = {
+    'Red flag — escalate': `Hi ${firstName}, this needs urgent medical attention — please don't wait. Contact your physician immediately, go to the nearest urgent care or ER, or call 911 if symptoms feel severe. Let us know once you've been seen so we can follow up.`,
+
+    'Symptom flare': `Hi ${firstName}, thanks for flagging this flare. To help pinpoint the trigger, send me what you've eaten in the past 24–48 hours and note any changes in stress or routine. I'll review against your care plan and Gut Check data and follow up with next steps.`,
+
+    'Diet/nutrition question': `Hi ${firstName}, good question. I'm pulling together specific guidance based on your care plan and will follow up shortly. Keep logging your daily Gut Check in the meantime — that data will sharpen the recommendation.`,
+
+    'Medication/supplement question': `Hi ${firstName}, good call checking first. I need to coordinate with your care team to rule out interactions before advising — flagging this for clinical review now and will get back to you with guidance.`,
+
+    'Logistics/scheduling': `Hi ${firstName}, noted — I'm passing this to care coordination and they'll follow up shortly with options. Let me know if anything else comes up.`,
+
+    'Encouragement/check-in': `Hi ${firstName}, thanks for the update. Your progress is real and a tough day doesn't change that. What's one thing that would help most right now?`,
+  };
+
+  const fallbacks = tone === 'Direct' ? direct : reassuring;
+
   return (
     fallbacks[category] ||
-    `Hi ${firstName}, thanks so much for your message. I'll take a careful look at this and get back to you with a thoughtful response shortly. Please don't hesitate to reach out if anything feels urgent in the meantime.`
+    (tone === 'Direct'
+      ? `Hi ${firstName}, got your message — I'll review and follow up with a response shortly. Reach out sooner if anything feels urgent.`
+      : `Hi ${firstName}, thanks so much for your message. I'll take a careful look at this and get back to you with a thoughtful response shortly. Please don't hesitate to reach out if anything feels urgent in the meantime.`)
   );
 }
 
@@ -90,7 +108,7 @@ app.post('/api/draft', async (req, res) => {
   const { patient, message, tone = 'Reassuring' } = req.body;
 
   if (!client) {
-    return res.json({ draft: buildFallbackDraft(patient, message), fallback: true });
+    return res.json({ draft: buildFallbackDraft(patient, message, tone), fallback: true });
   }
 
   try {
@@ -106,7 +124,7 @@ app.post('/api/draft', async (req, res) => {
     res.json({ draft, fallback: false });
   } catch (err) {
     console.error('Anthropic API error:', err.message);
-    res.json({ draft: buildFallbackDraft(patient, message), fallback: true });
+    res.json({ draft: buildFallbackDraft(patient, message, tone), fallback: true });
   }
 });
 

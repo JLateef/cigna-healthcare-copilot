@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import type { IncomingMessage, Urgency } from './types';
 import { initialMessages, patientMap } from './data/mockData';
-import { sortMessages } from './lib/triage';
+import { sortMessages, sortMessagesByRecency } from './lib/triage';
 import LoadingPage from './components/LoadingPage';
 import InboxLoadingScreen from './components/InboxLoadingScreen';
 import TopBar from './components/TopBar';
@@ -10,6 +10,7 @@ import MessageWorkspace from './components/MessageWorkspace';
 
 type Screen = 'landing' | 'loading' | 'inbox';
 type Filter = 'All' | Urgency;
+export type SortMode = 'Triage' | 'Most recent';
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('landing');
@@ -17,8 +18,12 @@ export default function App() {
   const [selectedMessageId, setSelectedMessageId] = useState<string | null>(null);
   const [minutesSaved, setMinutesSaved] = useState(0);
   const [filter, setFilter] = useState<Filter>('All');
+  const [sortMode, setSortMode] = useState<SortMode>('Triage');
 
-  const sorted = useMemo(() => sortMessages(messages), [messages]);
+  const sorted = useMemo(
+    () => (sortMode === 'Most recent' ? sortMessagesByRecency(messages) : sortMessages(messages)),
+    [messages, sortMode]
+  );
 
   const filtered = useMemo(() => {
     if (filter === 'All') return sorted;
@@ -57,6 +62,7 @@ export default function App() {
   }, []);
 
   const handleFilterChange = useCallback((f: Filter) => setFilter(f), []);
+  const handleSortModeChange = useCallback((s: SortMode) => setSortMode(s), []);
 
   if (screen === 'landing') return <LoadingPage onOpen={handleOpenInbox} />;
   if (screen === 'loading')
@@ -79,6 +85,8 @@ export default function App() {
           onSelect={handleSelect}
           filter={filter}
           onFilterChange={handleFilterChange}
+          sortMode={sortMode}
+          onSortModeChange={handleSortModeChange}
           totalCount={sorted.length}
         />
         <MessageWorkspace
